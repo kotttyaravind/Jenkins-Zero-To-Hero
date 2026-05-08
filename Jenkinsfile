@@ -3,6 +3,11 @@ pipeline
     agent {
   label 'test'
 }
+
+tools {
+  maven 'Maven-test'
+}
+
     stages{
         stage('build')
         {
