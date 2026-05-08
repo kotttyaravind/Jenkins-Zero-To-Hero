@@ -1,20 +1,28 @@
 pipeline
 {
-    agent any
+    agent {
+  label 'test'
+}
     stages{
         stage('build')
         {
             steps{
                 echo "This is build stage"
-            }
+                }
 
         }
 
         stage('test')
         {
             steps{
-                echo "This is Test Stage"
+                sh 'mvn clean package'
             }
+            post {
+            success {
+                   archiveArtifacts artifacts: '**/*.log'
+                 }
+                }
+
         }
 
         stage ('deploy')
